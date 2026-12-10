@@ -26,7 +26,7 @@ class GeminiAudioProvider(AudioProvider):
     def __init__(
         self,
         api_key: str,
-        model: str = "gemini-3-flash-preview",
+        model: str = "gemini-4-hydrogen",
         base_url: str = "https://generativelanguage.googleapis.com",
         fallback_models: list[str] | None = None,
         timeout_sec: float = 90.0,

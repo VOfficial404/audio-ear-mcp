@@ -36,7 +36,7 @@ Most chat bots and coding agents either cannot hear audio at all, or only run pu
 
 | Backend | `AUDIO_EAR_PROVIDER` | Example Models | Best For |
 | :--- | :--- | :--- | :--- |
-| **Google Gemini** *(Recommended)* | `gemini` | `gemini-3-flash-preview`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`, `gemini-4-hydrogen` | Best overall music, instrumentation, SFX, emotion, multi-speaker & long audio (up to hours); free tier available at AI Studio |
+| **Google Gemini** *(Recommended)* | `gemini` | `gemini-4-hydrogen` *(free)*, `gemini-3-flash-preview`, `gemini-3.5-flash-lite`, `gemini-4-neon` / `gemini-4-carbon` *(paid)* | Best overall music, instrumentation, SFX, emotion, multi-speaker & long audio; free tier at AI Studio with auto-fallback |
 | **Alibaba DashScope (Qwen-Omni)** | `openai_compat` | `qwen3.8-omni-flash`, `qwen3.5-omni-plus`, `qwen-omni-turbo` | China direct access, strong Chinese speech/dialect & lyric nuance |
 | **OpenAI Audio** | `openai_compat` | `gpt-audio-1.5`, `gpt-audio`, `gpt-4o-audio-preview` | Standard OpenAI ecosystem, conversational tone/emotion |
 | **OpenRouter / One-API / New-API** | `openai_compat` | Any audio-capable model exposed via `input_audio` | Single gateway key to switch models |
@@ -64,7 +64,7 @@ Ideal for bots that materialize user attachments inside a local directory or Lin
       "env": {
         "AUDIO_EAR_PROVIDER": "gemini",
         "AUDIO_EAR_GEMINI_API_KEY": "YOUR_FREE_AI_STUDIO_KEY",
-        "AUDIO_EAR_GEMINI_MODEL": "gemini-3-flash-preview",
+        "AUDIO_EAR_GEMINI_MODEL": "gemini-4-hydrogen",
         "AUDIO_EAR_NETEASE_COOKIE": "MUSIC_U=optional_personal_cookie"
       }
     }

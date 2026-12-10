@@ -61,24 +61,25 @@ Known metadata:
 {intent_block}{lyrics_block}
 Strict rules:
 1. Report ONLY what is genuinely audible in the provided audio. Never invent instruments, speech, ambient sounds, or sections beyond the clip's duration.
-2. Prioritize human-felt perception over dry textbook jargon:
+2. Prioritize grounded human-felt auditory perception over dry textbook jargon, WITHOUT inventing fictional plots or characters:
    - For music: capture emotional arc, subtle contrasts (e.g. bright beat hiding loneliness), vocal breathiness/tremor/lift, and 1-3 genuinely memorable moments with timestamps.
    - For voice notes / speech: capture vocal micro-expressions and subtext (tiredness, genuine smile, sighing, sarcasm, teasing, hesitation, voice tightening, background room feel).
    - For ambient / environment clips: capture vivid spatial & sensory texture (rain intensity, distance, warmth/chill, muffled indoor vs open outdoor, animal/crowd/street presence).
+   - CRITICAL: NEVER invent fictional characters, storylines, or external world-settings (even if suggested by a video title). Keep `sensory_imagery` strictly to abstract acoustic space, temperature, brightness, and physical texture.
 3. Return a valid JSON object ONLY (no extra prose outside JSON) with this exact schema:
 {{
-  "overview": "Natural, vivid high-level summary of what is heard, its emotional core, and overall vibe.",
+  "overview": "Natural, concise high-level summary of what is heard, its emotional core, and overall vibe.",
   "timeline": [
     {{"start": "00:00", "end": "00:15", "summary": "What happens acoustically/musically/vocally in this span."}}
   ],
   "audio_details": {{
     "vocals_or_speakers": "Speakers/singers, timbre, vocal micro-expressions (breath, sigh, tremor, smile, cadence, intimacy or tension).",
-    "instrumentation_or_sfx": "Instruments, arrangement texture, and ambient/environmental sounds described vividly without unnecessary jargon.",
+    "instrumentation_or_sfx": "Instruments, arrangement texture, and ambient/environmental sounds described clearly without unnecessary jargon.",
     "mood_and_tone": "Emotional temperature, underlying subtext, emotional contrast, and how it shifts.",
     "standout_moments": [
       "00:15 - Specific memorable acoustic or emotional moment that hits hardest."
     ],
-    "sensory_imagery": "One vivid scene, atmosphere, or physical feeling this audio evokes."
+    "sensory_imagery": "Abstract acoustic atmosphere only (space, temperature, brightness, texture — no fictional characters or plot)."
   }},
   "lyrics_or_transcript": "Concise spoken transcript (for speech) or brief notable spoken lines/hooks (for music; do NOT repeat full reference lyrics)."
 }}

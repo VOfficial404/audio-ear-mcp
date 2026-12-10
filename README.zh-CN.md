@@ -43,7 +43,7 @@ Bot 会自动体检 `ffmpeg` / `uvx`，询问你偏好的免费或自有模型�
 
 | 方案 / 后端 | `AUDIO_EAR_PROVIDER` | 推荐模型名 | 适用场景与特点 |
 | :--- | :--- | :--- | :--- |
-| **Google Gemini** *（综合首选）* | `gemini` | `gemini-3-flash-preview`、`gemini-3.5-flash-lite`、`gemini-3.8-flash`、`gemini-4-hydrogen` | 音乐编曲、音效、情绪、多说话人与长音频听感第一梯队；[Google AI Studio](https://aistudio.google.com/) 提供免绑卡官方免费层，内置 `404`/`429`/`503` 自动回退与重试 |
+| **Google Gemini** *（综合首选）* | `gemini` | `gemini-4-hydrogen`（免费层首位）、`gemini-3-flash-preview`、`gemini-3.5-flash-lite`；付费/中转可选旗舰 `gemini-4-neon` / `gemini-4-carbon` | 音乐编曲、音效、情绪、多说话人与长音频听感第一梯队；[Google AI Studio](https://aistudio.google.com/) 提供免绑卡官方免费层，内置 `404`/`429`/`503` 自动回退与重试 |
 | **阿里云百炼 DashScope（Qwen-Omni）** | `openai_compat` | `qwen3.8-omni-flash`、`qwen3.5-omni-plus`（旧版 `qwen-omni-turbo`） | 国内直连免代理，中文口语语气与歌词理解极佳 |
 | **OpenAI Audio** | `openai_compat` | `gpt-audio-1.5`、`gpt-audio`、`gpt-4o-audio-preview` | 标准 OpenAI `input_audio` 生态 |
 | **宿主自带原生音频（零外部 API Key）** | `passthrough` | 宿主自己的内置多模态模型 | 零外部 Key！直接通过 MCP 原生 `AudioContent` 把音频与歌词元数据交给支持原生听觉的宿主 |
@@ -74,7 +74,7 @@ Bot 会自动体检 `ffmpeg` / `uvx`，询问你偏好的免费或自有模型�
       "env": {
         "AUDIO_EAR_PROVIDER": "gemini",
         "AUDIO_EAR_GEMINI_API_KEY": "你的AI Studio免费Key",
-        "AUDIO_EAR_GEMINI_MODEL": "gemini-3-flash-preview",
+        "AUDIO_EAR_GEMINI_MODEL": "gemini-4-hydrogen",
         "AUDIO_EAR_NETEASE_COOKIE": "可选：你的个人网易云MUSIC_U"
       }
     }

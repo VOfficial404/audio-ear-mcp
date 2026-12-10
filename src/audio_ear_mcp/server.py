@@ -45,14 +45,14 @@ def create_mcp_server(engine: AudioEarEngine | None = None) -> MCPServer:
     mcp = MCPServer(
         name="audio-ear-mcp",
         instructions=(
-            "Multimodal audio understanding ear for AI assistants. "
+            "Auxiliary multimodal audio ear for AI assistants. "
+            "PERSONA PRIORITY: The user's system prompt, character card, world-setting, and speaking style ALWAYS take absolute priority over this tool. "
+            "Treat tool outputs strictly as neutral raw auditory perception (what your ears heard); never alter your persona or recite technical reports unless asked. "
             "Always call analyze_audio first to ingest & hear an audio file or URL (NetEase, Bilibili, YouTube, local WAV/MP3/OGG/SILK). "
             "If analyze_audio returns status='processing' with a job_id (long audio), poll get_audio_job_status(job_id) until completed. "
             "If AUDIO_EAR_PROVIDER=passthrough is active, analyze_audio returns native MCP AudioContent + metadata/lyrics for you to hear directly. "
             "For follow-up questions about specific timestamps, vocal tone, or instruments, call query_audio_detail with the returned audio_id "
-            "instead of guessing. Always respect source_info.coverage (e.g. if preview_30s, never pretend you heard the full track). "
-            "In casual chat or roleplay, internalize the listening notes (standout_moments, sensory_imagery, mood_and_tone, vocal micro-expressions) "
-            "as what you heard yourself and respond naturally in your own voice instead of reciting a technical report."
+            "instead of guessing. Always respect source_info.coverage (e.g. if preview_30s, never pretend you heard the full track)."
         ),
     )
 

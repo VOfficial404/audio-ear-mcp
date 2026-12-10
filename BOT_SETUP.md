@@ -47,7 +47,7 @@ Report the pre-flight check result briefly, then ask the user to pick **one** ba
 1. **Google Gemini Free Tier（推荐 · 免绑卡官方免费层）**
    - Best for music arrangement, emotion, SFX, multi-speaker & long audio.
    - Tell the user they can generate a free API key at `https://aistudio.google.com/` (no credit card required; free tier data may be used by Google to improve models, so avoid confidential private recordings).
-   - Default model: `gemini-3-flash-preview` (with built-in auto-fallback to `gemini-3.5-flash-lite` and retry on transient 503/429).
+   - Default model: `gemini-4-hydrogen` (Gemini 4 free-tier eligible, with built-in auto-fallback to `gemini-3-flash-preview` / `gemini-3.5-flash-lite` on peak-hour 503/429). Paid Tier 1+ or relay users can also set `gemini-4-neon` or `gemini-4-carbon`.
 2. **Alibaba DashScope Qwen-Omni（国内直连免代理）**
    - Base URL: `https://dashscope.aliyuncs.com/compatible-mode/v1`
    - Model: `qwen3.8-omni-flash` (or `qwen3.5-omni-plus`)
@@ -81,8 +81,8 @@ Register the MCP server using your host's MCP configuration mechanism:
       "env": {
         "AUDIO_EAR_PROVIDER": "gemini",
         "AUDIO_EAR_GEMINI_API_KEY": "<USER_GEMINI_KEY>",
-        "AUDIO_EAR_GEMINI_MODEL": "gemini-3-flash-preview",
-        "AUDIO_EAR_GEMINI_FALLBACK_MODELS": "gemini-3.5-flash-lite,gemini-flash-latest,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-4-hydrogen"
+        "AUDIO_EAR_GEMINI_MODEL": "gemini-4-hydrogen",
+        "AUDIO_EAR_GEMINI_FALLBACK_MODELS": "gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-flash-latest,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash"
       }
     }
   }

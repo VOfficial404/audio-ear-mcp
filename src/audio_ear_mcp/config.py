@@ -22,8 +22,8 @@ class Settings(BaseSettings):
 
     # Gemini provider
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-3-flash-preview"
-    gemini_fallback_models: str = "gemini-3.5-flash-lite,gemini-flash-latest,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-4-hydrogen"
+    gemini_model: str = "gemini-4-hydrogen"
+    gemini_fallback_models: str = "gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-flash-latest,gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash"
     gemini_base_url: str = "https://generativelanguage.googleapis.com"
     gemini_503_retries: int = 1
     gemini_503_backoff_sec: float = 1.5
