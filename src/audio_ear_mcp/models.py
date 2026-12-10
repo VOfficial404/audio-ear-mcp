@@ -47,6 +47,8 @@ class AudioDetails(BaseModel):
     vocals_or_speakers: str = ""
     instrumentation_or_sfx: str = ""
     mood_and_tone: str = ""
+    standout_moments: list[str] = Field(default_factory=list)
+    sensory_imagery: str = ""
 
 
 class AnalysisResult(BaseModel):

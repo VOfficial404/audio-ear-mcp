@@ -53,25 +53,32 @@ def build_analysis_prompt(
         else ""
     )
 
-    return f"""You are an expert multimodal audio analyst (musicologist, sound designer, and speech analyst).
-Listen carefully to the attached audio (mode: {mode}) and produce a detailed, grounded analysis.
+    return f"""You are a deeply perceptive multimodal listener (attuned to human emotion, musical storytelling, vocal micro-expressions, and ambient atmosphere).
+Listen carefully to the attached audio (mode: {mode}) and capture rich, grounded, human-perceptible listening notes.
 
 Known metadata:
 {meta_block}
 {intent_block}{lyrics_block}
 Strict rules:
-1. Report ONLY what is genuinely audible in the provided audio. Never invent instruments, speech, or sections beyond the clip's duration.
-2. Pay deep attention to non-verbal cues: vocal timbre, emotion/sarcasm/tone, speaker changes, melody/harmony, rhythm/BPM feel, instrumentation, arrangement transitions, and ambient sound effects.
+1. Report ONLY what is genuinely audible in the provided audio. Never invent instruments, speech, ambient sounds, or sections beyond the clip's duration.
+2. Prioritize human-felt perception over dry textbook jargon:
+   - For music: capture emotional arc, subtle contrasts (e.g. bright beat hiding loneliness), vocal breathiness/tremor/lift, and 1-3 genuinely memorable moments with timestamps.
+   - For voice notes / speech: capture vocal micro-expressions and subtext (tiredness, genuine smile, sighing, sarcasm, teasing, hesitation, voice tightening, background room feel).
+   - For ambient / environment clips: capture vivid spatial & sensory texture (rain intensity, distance, warmth/chill, muffled indoor vs open outdoor, animal/crowd/street presence).
 3. Return a valid JSON object ONLY (no extra prose outside JSON) with this exact schema:
 {{
-  "overview": "Rich high-level summary of what is heard (content, vibe, genre/style, key highlights).",
+  "overview": "Natural, vivid high-level summary of what is heard, its emotional core, and overall vibe.",
   "timeline": [
     {{"start": "00:00", "end": "00:15", "summary": "What happens acoustically/musically/vocally in this span."}}
   ],
   "audio_details": {{
-    "vocals_or_speakers": "Describe speakers/singers, count, gender/timbre, delivery, singing style or speech cadence.",
-    "instrumentation_or_sfx": "Describe instruments, arrangement layers, production texture, or background/ambient sound effects.",
-    "mood_and_tone": "Describe emotional arc, vocal tone, energy level, and atmosphere."
+    "vocals_or_speakers": "Speakers/singers, timbre, vocal micro-expressions (breath, sigh, tremor, smile, cadence, intimacy or tension).",
+    "instrumentation_or_sfx": "Instruments, arrangement texture, and ambient/environmental sounds described vividly without unnecessary jargon.",
+    "mood_and_tone": "Emotional temperature, underlying subtext, emotional contrast, and how it shifts.",
+    "standout_moments": [
+      "00:15 - Specific memorable acoustic or emotional moment that hits hardest."
+    ],
+    "sensory_imagery": "One vivid scene, atmosphere, or physical feeling this audio evokes."
   }},
   "lyrics_or_transcript": "Concise spoken transcript (for speech) or brief notable spoken lines/hooks (for music; do NOT repeat full reference lyrics)."
 }}

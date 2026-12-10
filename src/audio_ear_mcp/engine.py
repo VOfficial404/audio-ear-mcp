@@ -206,10 +206,17 @@ class AudioEarEngine:
                 )
 
         raw_details = parsed.get("audio_details") or {}
+        raw_moments = raw_details.get("standout_moments") or []
+        if isinstance(raw_moments, str):
+            standout = [raw_moments] if raw_moments.strip() else []
+        else:
+            standout = [str(m).strip() for m in raw_moments if str(m).strip()]
         details = AudioDetails(
             vocals_or_speakers=str(raw_details.get("vocals_or_speakers", "")),
             instrumentation_or_sfx=str(raw_details.get("instrumentation_or_sfx", "")),
             mood_and_tone=str(raw_details.get("mood_and_tone", "")),
+            standout_moments=standout,
+            sensory_imagery=str(raw_details.get("sensory_imagery", "")),
         )
 
         return AnalysisResult(

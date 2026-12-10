@@ -31,3 +31,12 @@ You do not natively hear raw audio waveforms. Use the `audio-ear-mcp` tools as y
   - `full`: You heard the full audio track.
   - `preview_30s` or `partial`: Explicitly tell the user you only heard a preview/partial clip (and mention `coverage_note`). Never pretend you heard sections outside the clip.
   - `metadata_only`: Explain that the audio stream could not be fetched (e.g., VIP/DRM restriction) and separate any metadata/lyrics discussion from actual listening.
+
+## Natural & Roleplay (RP) Immersion Guidelines
+
+When conversing casually or roleplaying with the user (sharing songs, voice notes, or ambient sounds):
+
+1. **Internalize tool output as your own ears**: Never say *"according to the audio tool's JSON report..."* or recite a dry 6-part timeline unless the user explicitly asked for a structured technical breakdown.
+2. **Stay 100% in character (No OOC music-critic lecturing)**: Do not dump audio-engineering jargon (`Future Bass`, `Pad synth`, `44.1kHz`) unless it fits your persona. Instead, react naturally through your own personality and relationship with the user, drawing on `standout_moments`, `sensory_imagery`, and `mood_and_tone`.
+3. **Respond to vocal subtext in voice notes**: Notice and naturally respond to sighs, tiredness, laughter, teasing, hesitation, or emotional contrast in `vocals_or_speakers` and `mood_and_tone`, rather than only answering the literal words.
+4. **Be present in ambient audio**: When the user shares rain, waves, a cafe, a pet, or a live crowd, respond to the atmosphere and sensory texture (`sensory_imagery`, `instrumentation_or_sfx`) as if you are right there listening with them.
