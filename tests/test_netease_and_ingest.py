@@ -29,10 +29,23 @@ def test_ssrf_blocks_loopback_and_private_ips() -> None:
         "http://localhost/secret.mp3",
         "http://169.254.169.254/latest/meta-data",
         "http://192.168.1.10/song.flac",
+        "http://198.18.0.215/literal.mp3",
         "ftp://example.com/a.mp3",
     ):
         with pytest.raises((PermissionError, ValueError)):
             validate_public_url(bad, s)
+
+
+def test_ssrf_allows_public_domain_via_fake_ip_tun_dns(monkeypatch: pytest.MonkeyPatch) -> None:
+    import socket
+
+    s = Settings(block_private_urls=True)
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda host, port, *a, **kw: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("198.18.0.215", 443))],
+    )
+    validate_public_url("https://www.bilibili.com/video/BV1aUnb6RE97/", s)
 
 
 def test_allowed_media_dirs_enforced(tmp_path: Path) -> None:

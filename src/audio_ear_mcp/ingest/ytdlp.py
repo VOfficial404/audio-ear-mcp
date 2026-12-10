@@ -21,6 +21,7 @@ def _download_with_ytdlp_sync(url: str, tmp_dir: Path, settings: Settings) -> tu
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
+        "noprogress": True,
         "max_filesize": max_bytes,
     }
     if settings.ffmpeg_bin:

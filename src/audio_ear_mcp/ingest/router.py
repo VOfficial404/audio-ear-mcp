@@ -18,6 +18,7 @@ from .ytdlp import ingest_with_ytdlp
 
 URL_RE = re.compile(r"https?://[^\s\"'<>)\]]+", re.IGNORECASE)
 DIRECT_AUDIO_EXTS = (".mp3", ".wav", ".ogg", ".opus", ".flac", ".m4a", ".aac", ".amr", ".silk")
+FAKE_IP_NETWORK = ipaddress.ip_network("198.18.0.0/15")  # Common Clash/Mihomo/Sing-box TUN Fake-IP range
 
 
 def extract_any_url(text: str) -> str | None:
@@ -62,6 +63,10 @@ def validate_public_url(url: str, settings: Settings) -> None:
         addr = info[4][0]
         try:
             ip = ipaddress.ip_address(addr)
+            # Allow public domains resolved through local TUN proxy Fake-IP DNS (198.18.0.0/15),
+            # while still blocking literal 198.18.x.x URLs and all true loopback/LAN/metadata IPs.
+            if isinstance(ip, ipaddress.IPv4Address) and ip in FAKE_IP_NETWORK:
+                continue
             if _is_disallowed_ip(ip):
                 raise PermissionError(f"Blocked URL resolving to private/internal IP ({addr}): {host}")
         except ValueError:
