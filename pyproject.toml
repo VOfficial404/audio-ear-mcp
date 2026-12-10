@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "audio-ear-mcp"
+version = "0.1.0"
+description = "Universal dual-transport MCP server & Agent Skill giving any AI bot deep multimodal audio understanding (music, speech, emotion, sound effects, timestamps)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+  { name = "audio-ear-mcp contributors" }
+]
+keywords = ["mcp", "audio", "multimodal", "music", "gemini", "qwen-omni", "ai-agent"]
+dependencies = [
+  "mcp>=2.0.0",
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+  "pydantic-settings>=2.3.0",
+  "yt-dlp>=2025.1.0",
+  "uvicorn>=0.30.0",
+  "starlette>=0.38.0",
+]
+
+[project.optional-dependencies]
+silk = ["pilk>=0.2.4"]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+audio-ear-mcp = "audio_ear_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audio_ear_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
