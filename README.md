@@ -1,5 +1,9 @@
 # audio-ear-mcp
 
+[![CI](https://github.com/VOfficial404/audio-ear-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/VOfficial404/audio-ear-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+
 Universal **dual-transport MCP Server (`stdio` + `Streamable HTTP`) & Agent Skill** that gives any AI assistant (Muse / Grok Bot, AstrBot, Claude Desktop, Cursor, OpenClaw, etc.) genuine **deep multimodal audio understanding** — speech, emotion/tone, music melody & arrangement, ambient sound effects, speaker diarization, and timestamped follow-up re-listening.
 
 ## Why?
@@ -44,17 +48,19 @@ Ideal for bots that materialize user attachments inside a local directory or Lin
   "mcpServers": {
     "audio-ear": {
       "command": "uvx",
-      "args": ["--from", "/path/to/audio-ear-mcp", "audio-ear-mcp"],
+      "args": ["--from", "git+https://github.com/VOfficial404/audio-ear-mcp", "audio-ear-mcp"],
       "env": {
         "AUDIO_EAR_PROVIDER": "gemini",
-        "AUDIO_EAR_GEMINI_API_KEY": "YOUR_KEY",
-        "AUDIO_EAR_GEMINI_MODEL": "gemini-2.5-flash",
+        "AUDIO_EAR_GEMINI_API_KEY": "YOUR_FREE_AI_STUDIO_KEY",
+        "AUDIO_EAR_GEMINI_MODEL": "gemini-3-flash-preview",
         "AUDIO_EAR_NETEASE_COOKIE": "MUSIC_U=optional_personal_cookie"
       }
     }
   }
 }
 ```
+
+> **Zero external API key?** If your host bot already has a native audio model and supports MCP `AudioContent`, simply set `"AUDIO_EAR_PROVIDER": "passthrough"` and omit any API key.
 
 > Using DashScope Qwen-Omni instead? Set:
 > - `AUDIO_EAR_PROVIDER=openai_compat`

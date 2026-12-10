@@ -33,6 +33,11 @@ dev = [
 [project.scripts]
 audio-ear-mcp = "audio_ear_mcp.server:main"
 
+[project.urls]
+Homepage = "https://github.com/VOfficial404/audio-ear-mcp"
+Repository = "https://github.com/VOfficial404/audio-ear-mcp"
+Issues = "https://github.com/VOfficial404/audio-ear-mcp/issues"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/audio_ear_mcp"]
 
