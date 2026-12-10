@@ -4,7 +4,19 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
+**English** | [简体中文](./README.zh-CN.md) | [🤖 Auto-Setup Guide for AI Bots (BOT_SETUP.md)](./BOT_SETUP.md)
+
 Universal **dual-transport MCP Server (`stdio` + `Streamable HTTP`) & Agent Skill** that gives any AI assistant (Muse / Grok Bot, AstrBot, Claude Desktop, Cursor, OpenClaw, etc.) genuine **deep multimodal audio understanding** — speech, emotion/tone, music melody & arrangement, ambient sound effects, speaker diarization, and timestamped follow-up re-listening.
+
+---
+
+## Fastest Setup: Let Your Bot Install Itself!
+
+If your AI assistant can read web pages and configure MCP (e.g., Muse / Grok Bot, OpenClaw, Claude Code), simply paste this message to your Bot:
+
+> Please read `https://raw.githubusercontent.com/VOfficial404/audio-ear-mcp/main/BOT_SETUP.md` and follow its steps to check my environment and set up `audio-ear-mcp` for me.
+
+Your Bot will check `ffmpeg`/`uvx`, ask which provider you prefer (including free Gemini AI Studio or zero-key passthrough), register the MCP server safely, and run a self-check.
 
 ## Why?
 

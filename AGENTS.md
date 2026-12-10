@@ -89,7 +89,9 @@ D:\AICode\audio-ear-mcp\
 ├── AGENTS.md                   # This file (primary AI maintainer instructions)
 ├── CLAUDE.md                   # Compatibility pointer to AGENTS.md & HANDOFF.md
 ├── HANDOFF.md                  # Current verified status, host bot findings, and prioritized backlog
-├── README.md                   # Public open-source documentation
+├── README.md                   # Public open-source documentation (English)
+├── README.zh-CN.md             # Simplified Chinese documentation (keep in sync with README.md)
+├── BOT_SETUP.md                # Interactive self-setup playbook for AI Bots to read & execute
 ├── SKILL.md                    # Bundled universal Agent Skill for LLM clients
 ├── Dockerfile                  # Remote Streamable HTTP container (includes ffmpeg)
 ├── LICENSE                     # MIT
@@ -142,6 +144,6 @@ D:\AICode\audio-ear-mcp\
 
 - [ ] Run full `pytest -v` (all tests must pass with zero warnings).
 - [ ] Verify CLI entry point (`audio-ear-mcp --help`) still works.
-- [ ] If any MCP tool signature, env var, or behavior changed, update `README.md`, `.env.example`, `SKILL.md`, and `HANDOFF.md`.
+- [ ] If any MCP tool signature, env var, or behavior changed, update `README.md`, `README.zh-CN.md`, `BOT_SETUP.md`, `.env.example`, `SKILL.md`, and `HANDOFF.md`.
 - [ ] Confirm `.env` and `.audio-ear-cache/` remain gitignored and never contain committed secrets.
 - [ ] Clean up temporary `.tmp/` directories and ensure zero writes touched `C:`.

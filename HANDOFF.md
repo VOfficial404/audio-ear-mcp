@@ -57,7 +57,7 @@ The user's primary closed/hosted Linux-Box bot (Muse/Grok-style assistant) was e
 ### P0 — Open-Source Release Readiness (COMPLETED)
 - [x] Initialize `git` repo (`git init`), verify `.env` and `.audio-ear-cache/` are ignored, create clean initial commit.
 - [x] Add `.github/workflows/ci.yml` running `pytest` with `ffmpeg` installed on `ubuntu-latest`.
-- [x] Publish public GitHub repo `https://github.com/VOfficial404/audio-ear-mcp` (`v0.1.0`), add `pyproject.toml` repository URLs, and provide one-line `uvx --from git+https://github.com/VOfficial404/audio-ear-mcp audio-ear-mcp` setup.
+- [x] Publish public GitHub repo `https://github.com/VOfficial404/audio-ear-mcp` (`v0.1.0`), add `pyproject.toml` repository URLs, bilingual docs (`README.md` + `README.zh-CN.md`), and bot-executable `BOT_SETUP.md`.
 
 ### P1 — High-Value Reliability & Zero-Key Capability (COMPLETED)
 - [x] **MCP Native `AudioContent` Passthrough Provider (`AUDIO_EAR_PROVIDER=passthrough`)**: Full + sliced `AudioContent` return with `AUDIO_EAR_PASSTHROUGH_MAX_MB` size guard.
